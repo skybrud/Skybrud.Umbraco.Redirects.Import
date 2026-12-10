@@ -48,6 +48,8 @@ export const onInit = (_host, extensionRegistry) => {
 
             const module = document.createElement("skybrud-redirects-import-dashboard");
 
+            module.dashboard = event.dashboard;
+
             setTimeout(function () {
                 event.dashboard.element.parentElement.insertBefore(module, event.dashboard.element);
             }, 250);

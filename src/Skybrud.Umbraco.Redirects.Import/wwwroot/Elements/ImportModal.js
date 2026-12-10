@@ -55,10 +55,12 @@ export class ImportRedirectsModalElement extends UmbModalBaseElement {
         this.requestUpdate();
 
         RedirectsImportService.import(config).then(function (response) {
+            self.value?.dashboard?.reload();
             self.result = response.data;
             self.updateResult(self.result);
             self.goToResult();
         }, function (response) {
+            self.value?.dashboard?.reload();
             self.result = response.data;
             self.updateResult(self.result);
             self.goToResult();

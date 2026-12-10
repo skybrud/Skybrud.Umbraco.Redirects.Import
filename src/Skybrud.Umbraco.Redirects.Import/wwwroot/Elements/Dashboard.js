@@ -25,7 +25,16 @@ export class RedirectsImportDashboardElement extends UmbModalBaseElement {
     }
 
     openImportModal() {
-        this._modalManagerContext.open(this, REDIRECTS_IMPORT_MODAL);
+        const self = this;
+        this._modalManagerContext.open(this, REDIRECTS_IMPORT_MODAL, {
+            value: {
+                dashboard: {
+                    reload() {
+                        self.dashboard?.element?.reload();
+                    }
+                },
+            }
+        });
     }
 
     openExportModal() {
